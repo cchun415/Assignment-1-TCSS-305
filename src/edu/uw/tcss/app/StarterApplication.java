@@ -1,9 +1,7 @@
 package edu.uw.tcss.app;
 
 import edu.uw.tcss.model.StoreItem;
-
 import java.math.BigDecimal;
-import java.util.Arrays;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -13,7 +11,7 @@ import java.util.logging.Logger;
  * @author Charles Bryan
  * @version Autumn 2024
  */
-public class StarterApplication {
+final class StarterApplication {
 
     // TODO: read and complete all TODOs. Once completed, remove all TODO comments.
 
@@ -21,10 +19,13 @@ public class StarterApplication {
 
     // TODO: In the file menu, View -> Tool Windows -> TODO
 
+    // NOTE: a utility class is a class that you never plan on instantiating
+
     /**
      * A Logger object for all your logging needs.
      * You should move away from using System.out.println as your logging/debugging method.
      */
+    // a factory method is a method's who's job is to create/ instantiate class objects
     public static final Logger LOGGER = Logger.getLogger(StarterApplication.class.getName());
 
     static {
@@ -33,26 +34,47 @@ public class StarterApplication {
         LOGGER.setLevel(Level.ALL);
     }
 
+    private StarterApplication() {
+        super();
+    }
+
     /**
      * The entry point into this application.
      *
      * @param theArgs the command-line arguments for this program.
      */
-    public static void main(final String[] theArgs) {
+
+    static void main(final String[] theArgs) {
         // TODO read, review, then delete the following 4 LOGGER method calls.
-        LOGGER.info(() -> "Should you need String concatenation,  "
-                + "use a lambda for lazy evaluation. What's that you ask?");
-        LOGGER.info(() -> "What is a magic number you ask?,  "
-                + 1977);
-        LOGGER.severe("This is really bad");
-        LOGGER.warning("I've got a bad feeling about this");
 
-        // TODO read, review, then delete the following println metyhod call.
-        System.out.println("This should not be used unless this is an actual console application!");
+        LOGGER.info(
+                """
+                        Hello World! My name is Christopher Chun
+                            I took CS142 and CS143 at Tacoma Community College
+                            Most of my programming experience has been in web development
+                            (React, CSS, TS & JS, etc.).
+                            Over the summer I created an encryption app.
+                            It uses magic squares to scramble text messages and images.
+                            I used React with Next.js and leveraged
+                            Webgl to animate the image encryption process!
+                            Check it out: https://magic-cypher-app.vercel.app/images
+                        """);
+
+        // use logger instead of system.out.println for logging info
+        // this application is teaching me to move away from that as the main
+        // method for logging info to the console.
+        final String itemName = "rubber balls";
+        final BigDecimal price = new BigDecimal("100.00");
+        final int blkQuantity = 5;
+        final BigDecimal blkPrice = new BigDecimal("1000.00");
+
+        final StoreItem storeItem = new StoreItem(itemName, price, blkQuantity, blkPrice);
+
+        LOGGER.info(storeItem.toString());
     }
-
-    public static boolean isBlue(String theInput) {
-        return theInput.equalsIgnoreCase("BLUE");
+    // why do i need to put final? Feeling more cumbersome
+    public static boolean isBlue(final String  theInput) {
+        return "BLUE".equalsIgnoreCase(theInput);
     }
 
 }
